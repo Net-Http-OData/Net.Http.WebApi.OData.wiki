@@ -1,3 +1,10 @@
+### 1.0.3
+Released: 14th November 2013
+
+* ODataRawQueryOptions.ToString() returns the original OData query from the request URI.
+
+***
+
 ### 1.0.2
 Released: 26th October 2013
 

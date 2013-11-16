@@ -1,3 +1,14 @@
+### 1.0.4
+Released: 16th November 2013
+
+* Added support for the length() function in a $filter query. e.g. $filter=length(CompanyName) eq 19
+* Added support for the trim() function in a $filter query. e.g. $filter=trim(CompanyName) eq 'Microsoft'
+* Added support for the round() function in a $filter query. e.g. $filter=round(Price) eq 20
+* Added support for the floor() function in a $filter query. e.g. $filter=floor(Price) eq 20
+* Added support for the ceiling() function in a $filter query. e.g. $filter=ceiling(Price) eq 20
+
+***
+
 ### 1.0.3
 Released: 14th November 2013
 

@@ -6,6 +6,7 @@ To use it in your own Web API, firstly install the nuget package `Install-Packag
 
     public IEnumerable<MyClass> Get(ODataQueryOptions queryOptions)
     {
+        // Implement query logic.
     }
 
 You can use the `ODataValidationSettings` and the Validate extension method to validate the parameters:

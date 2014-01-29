@@ -1,3 +1,11 @@
+### 1.0.5
+Released: 29th January 2014
+
+* Minor internal tweaks to improve performance and reduce unnecessary object allocations
+* Improved the exception message thrown by BinaryOperatorKindParser
+
+***
+
 ### 1.0.4
 Released: 16th November 2013
 

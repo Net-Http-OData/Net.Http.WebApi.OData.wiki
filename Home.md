@@ -25,6 +25,18 @@ You can use the `ODataValidationSettings` and the Validate extension method to v
 
     queryOptions.Validate(validationSettings);
 
-Validate will throw an ODataException if the ODataQueryOptions contains any values which the service does not allow based upon the specified validation settings.
+Validate will throw an ODataException if the ODataQueryOptions contain any values which the service does not allow based upon the specified validation settings.
 
 The `ODataQueryOptions` contains properties which can be interrogated to understand the specified query.
+
+Consider the following OData query:
+
+    http://localhost/api/Customers?$select=FirstName,LastName,DateOfBirth
+
+The `ODataQueryOptions.Select` would be as follows:
+
+queryOptions.Select.RawValue; // "$select=FirstName,LastName,DateOfBirth"
+queryOptions.Select.Properties.Count; // 3
+queryOptions.Select.Properties[0]; // "FirstName"
+queryOptions.Select.Properties[1]; // "LastName"
+queryOptions.Select.Properties[2]; // "DateOfBirth"

@@ -1,3 +1,14 @@
+### 2.0.0
+Released: 29th April 2014
+
+* [#24](https://github.com/TrevorPilley/Net.Http.WebApi.OData/issues/24) - Make ODataValidationSettings a struct
+* [#26](https://github.com/TrevorPilley/Net.Http.WebApi.OData/issues/26) - Add support for the null literal
+* [#27](https://github.com/TrevorPilley/Net.Http.WebApi.OData/issues/27) - The FilterExpressionParser doesn't support negative values for double, decimal or single
+* Set min version of Microsoft.AspNet.WebApi.Client dependency to 4.0.20710
+* Changed OrderByQueryOption.Properties from ICollection to IList
+
+***
+
 ### 1.0.5
 Released: 29th January 2014
 

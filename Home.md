@@ -49,67 +49,98 @@ The `ODataQueryOptions.Select` would be as follows:
 
 ### Supported OData Query Options
 
-The [OData Query Options](http://www.odata.org/documentation/odata-v3-documentation/odata-core/#1023_Querying_Collections) specify a number of query options, Net.Http.WebApi.OData currently supports the following (the version in brackets is the version of Net.Http.WebApi.OData that adds support):
+The [OData Query Options](http://www.odata.org/documentation/odata-version-3-0/odata-version-3-0-core-protocol/#1023_Querying_Collections) specify a number of query options, Net.Http.WebApi.OData currently supports the following:
 
-#### $filter (1.0.0 +)
+#### $filter
 
 ##### Logical Operators
 
-* eq (1.0.0 +)
-* ne (1.0.0 +)
-* gt (1.0.0 +)
-* ge (1.0.0 +)
-* lt (1.0.0 +)
-* le (1.0.0 +)
-* and (1.0.0 +)
-* or (1.0.0 +)
-* not (1.0.0 +)
+- [x] eq
+- [x] ne
+- [x] gt
+- [x] ge
+- [x] lt
+- [x] le
+- [x] and
+- [x] or
+- [x] not
 
 ##### Arithmetic Operators
 
-* add (not supported)
-* sub (not supported)
-* mul (not supported)
-* div (not supported)
-* mod (not supported)
+- [ ] add
+- [ ] sub
+- [ ] mul
+- [ ] div
+- [ ] mod
+
+#### Grouping Operators
+
+- [ ] `()` Precedence Grouping
 
 ##### String Functions
 
-* substringof (1.0.0 +)
-* endswith (1.0.0 +)
-* startswith (1.0.0 +)
-* length (1.0.4 +)
-* indexof (not supported)
-* replace (not supported)
-* substring (not supported)
-* tolower (1.0.1 +)
-* toupper (1.0.1 +)
-* trim (1.0.4 +)
-* concat (not supported)
+- [x] substringof
+- [x] endswith
+- [x] startswith
+- [x] length
+- [ ] indexof
+- [ ] replace
+- [ ] substring
+- [x] tolower
+- [x] toupper
+- [x] trim
+- [ ] concat
 
 ##### Date Functions
 
-* day (1.0.1 +)
-* hour (not supported)
-* minute (not supported)
-* month (1.0.1 +)
-* second (not supported)
-* year (1.0.1 +)
+- [x] day
+- [ ] hour
+- [ ] minute
+- [x] month
+- [ ] second
+- [x] year
 
 ##### Math Functions
 
-* round (1.0.4 +)
-* floor (1.0.4 +)
-* ceiling (1.0.4 +)
+- [x] round
+- [x] floor
+- [x] ceiling
 
 ##### Type Functions
 
-* IsOf (not supported)
+- [ ] IsOf (not supported)
 
-#### $expand (not supported)
-#### $select (1.0.0 +)
-#### $orderby (1.0.0 +)
-#### $top (1.0.0 +)
-#### $skip (1.0.0 +)
-#### $inlinecount (1.0.0 +)
-#### $format (1.0.0 +)
+#### $expand
+
+- [ ] `$expand=Orders`
+
+#### $select
+
+- [x] wildcard `$select=*`
+- [x] properties `$select=Name, DateOfBirth`
+- [ ] nested properties `$select=Address.Postcode`
+
+#### $orderby
+
+- [x] asc `$orderby=Name asc`
+- [x] desc `$orderby=Name desc`
+
+#### $top
+
+- [x] `$top=5`
+
+#### $skip
+
+- [x] `$skip=10`
+
+#### $inlinecount
+
+- [x] `$inlinecount=allpages`
+- [x] `$inlinecount=none`
+
+#### $format
+
+- [x] `$format=atom`
+- [x] `$format=json`
+- [x] `$format=xml`
+- [x] `$format=...` where `...` is `application/?`

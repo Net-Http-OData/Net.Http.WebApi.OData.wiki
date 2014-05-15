@@ -49,7 +49,7 @@ The `ODataQueryOptions.Select` would be as follows:
 
 ### Supported OData Query Options
 
-The [OData Query Options](http://www.odata.org/documentation/odata-version-3-0/odata-version-3-0-core-protocol/#1023_Querying_Collections) specify a number of query options, Net.Http.WebApi.OData currently supports the following:
+The [OData Query Options](http://www.odata.org/documentation/odata-version-3-0/odata-version-3-0-core-protocol/#1023_Querying_Collections) specify the following query options. Net.Http.WebApi.OData currently supports them if ticked:
 
 #### $filter
 

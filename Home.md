@@ -93,12 +93,17 @@ The [OData Query Options](http://www.odata.org/documentation/odata-version-3-0/o
 
 ##### Date Functions
 
-- [x] day
-- [ ] hour
-- [ ] minute
-- [x] month
-- [ ] second
 - [x] year
+- [ ] years
+- [x] month
+- [x] day
+- [ ] days
+- [ ] hour
+- [ ] hours
+- [ ] minute
+- [ ] minutes
+- [ ] second
+- [ ] seconds
 
 ##### Math Functions
 
@@ -108,7 +113,8 @@ The [OData Query Options](http://www.odata.org/documentation/odata-version-3-0/o
 
 ##### Type Functions
 
-- [ ] IsOf (not supported)
+- [ ] IsOf
+- [ ] Cast
 
 #### $expand
 

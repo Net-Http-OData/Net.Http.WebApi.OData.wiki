@@ -83,9 +83,9 @@ The [OData Query Options](http://www.odata.org/documentation/odata-version-3-0/o
 - [x] endswith
 - [x] startswith
 - [x] length
-- [ ] indexof
-- [ ] replace
-- [ ] substring
+- [x] indexof
+- [x] replace
+- [x] substring
 - [x] tolower
 - [x] toupper
 - [x] trim
@@ -94,16 +94,11 @@ The [OData Query Options](http://www.odata.org/documentation/odata-version-3-0/o
 ##### Date Functions
 
 - [x] year
-- [ ] years
 - [x] month
 - [x] day
-- [ ] days
-- [ ] hour
-- [ ] hours
-- [ ] minute
-- [ ] minutes
-- [ ] second
-- [ ] seconds
+- [x] hour
+- [x] minute
+- [x] second
 
 ##### Math Functions
 

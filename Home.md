@@ -1,6 +1,6 @@
 Welcome to the Net.Http.WebApi.OData wiki!
 
-Net.Http.WebApi.OData is a C# library which parses an OData query uri into an object model which can be used to query custom data sources which are not IQueryable. It was extracted from the MicroLite.Extensions.WebApi library into a separate project so that it could be easily used by other projects.
+**Net.Http.WebApi.OData** is a C# library which parses an OData query uri into an object model which can be used to query custom data sources which are not `IQueryable`. It was extracted from the [MicroLite.Extensions.WebApi](https://github.com/TrevorPilley/MicroLite.Extensions.WebApi) library into a separate project so that it could be easily used by other projects.
 
 ### Getting the OData Query Options
 
@@ -29,7 +29,7 @@ You can use the `ODataValidationSettings` and the Validate extension method to v
 
     queryOptions.Validate(validationSettings);
 
-Validate will throw an ODataException if the ODataQueryOptions contain any values which the service does not allow based upon the specified validation settings.
+Validate will throw an `ODataException` if the `ODataQueryOptions` contain any values which the service does not allow based upon the specified validation settings.
 
 ### Using the OData Query Options
 

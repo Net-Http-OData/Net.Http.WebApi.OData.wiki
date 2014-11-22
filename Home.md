@@ -63,7 +63,7 @@ The [OData Query Options](http://www.odata.org/documentation/odata-version-3-0/o
 - [x] le
 - [x] and
 - [x] or
-- [x] not
+- [ ] not
 
 ##### Arithmetic Operators
 

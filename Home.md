@@ -17,14 +17,26 @@ You can use the `ODataValidationSettings` and the Validate extension method to v
 
     var validationSettings = new ODataValidationSettings
     {
-        AllowedFunctions = AllowedFunctions.SubstringOf 
-            | AllowedFunctions.StartsWith,
-        AllowedQueryOptions = AllowedQueryOptions.Select
-            | AllowedQueryOptions.Filter
+        AllowedArithmeticOperators = AllowedArithmeticOperators.All,
+        AllowedFunctions = AllowedFunctions.Day
+            | AllowedFunctions.EndsWith
+            | AllowedFunctions.Month
+            | AllowedFunctions.Replace
+            | AllowedFunctions.StartsWith
+            | AllowedFunctions.Substring
+            | AllowedFunctions.SubstringOf
+            | AllowedFunctions.ToLower
+            | AllowedFunctions.ToUpper
+            | AllowedFunctions.Year,
+        AllowedLogicalOperators = AllowedLogicalOperators.All,
+        AllowedQueryOptions = AllowedQueryOptions.Filter
+            | AllowedQueryOptions.Format
+            | AllowedQueryOptions.InlineCount
             | AllowedQueryOptions.OrderBy
+            | AllowedQueryOptions.Select
             | AllowedQueryOptions.Skip
             | AllowedQueryOptions.Top,
-        MaxTop = 50        
+        MaxTop = 50      
     };
 
     queryOptions.Validate(validationSettings);
@@ -67,11 +79,11 @@ The [OData Query Options](http://www.odata.org/documentation/odata-version-3-0/o
 
 ##### Arithmetic Operators
 
-- [ ] add
-- [ ] sub
-- [ ] mul
-- [ ] div
-- [ ] mod
+- [x] add
+- [x] sub
+- [x] mul
+- [x] div
+- [x] mod
 
 #### Grouping Operators
 

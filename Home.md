@@ -15,31 +15,27 @@ To use it in your own Web API, firstly install the nuget package `Install-Packag
 
 You can use the `ODataValidationSettings` and the Validate extension method to validate the parameters:
 
-    var validationSettings = new ODataValidationSettings
+    public IEnumerable<MyClass> Get(ODataQueryOptions queryOptions)
     {
-        AllowedArithmeticOperators = AllowedArithmeticOperators.All,
-        AllowedFunctions = AllowedFunctions.Day
-            | AllowedFunctions.EndsWith
-            | AllowedFunctions.Month
-            | AllowedFunctions.Replace
-            | AllowedFunctions.StartsWith
-            | AllowedFunctions.Substring
-            | AllowedFunctions.SubstringOf
-            | AllowedFunctions.ToLower
-            | AllowedFunctions.ToUpper
-            | AllowedFunctions.Year,
-        AllowedLogicalOperators = AllowedLogicalOperators.All,
-        AllowedQueryOptions = AllowedQueryOptions.Filter
-            | AllowedQueryOptions.Format
-            | AllowedQueryOptions.InlineCount
-            | AllowedQueryOptions.OrderBy
-            | AllowedQueryOptions.Select
-            | AllowedQueryOptions.Skip
-            | AllowedQueryOptions.Top,
-        MaxTop = 50      
-    };
+        var validationSettings = new ODataValidationSettings
+        {
+            AllowedArithmeticOperators = AllowedArithmeticOperators.All,
+            AllowedFunctions = AllowedFunctions.AllFunctions,
+            AllowedLogicalOperators = AllowedLogicalOperators.All,
+            AllowedQueryOptions = AllowedQueryOptions.Filter
+                | AllowedQueryOptions.Format
+                | AllowedQueryOptions.InlineCount
+                | AllowedQueryOptions.OrderBy
+                | AllowedQueryOptions.Select
+                | AllowedQueryOptions.Skip
+                | AllowedQueryOptions.Top,
+            MaxTop = 50      
+        };
 
-    queryOptions.Validate(validationSettings);
+        queryOptions.Validate(validationSettings);
+
+        // Implement query logic.
+    }
 
 Validate will throw an `ODataException` if the `ODataQueryOptions` contain any values which the service does not allow based upon the specified validation settings.
 
@@ -49,7 +45,7 @@ The `ODataQueryOptions` contains properties which can be interrogated to underst
 
 Consider the following OData query:
 
-    http://localhost/api/Customers?$select=FirstName,LastName,DateOfBirth
+    http://localhost/api/Customers?$select=FirstName,LastName,DateOfBirth&$orderby=LastName desc,FirstName
 
 The `ODataQueryOptions.Select` would be as follows:
 
@@ -59,9 +55,20 @@ The `ODataQueryOptions.Select` would be as follows:
     queryOptions.Select.Properties[1]; // "LastName"
     queryOptions.Select.Properties[2]; // "DateOfBirth"
 
+The `ODataQueryOptions.OrderBy` would be as follows:
+
+    queryOptions.OrderBy.RawValue; // "$orderby=LastName desc,FirstName"
+    queryOptions.OrderBy.Properties.Count; // 2
+    queryOptions.OrderBy.Properties[0].Direction; // OrderByDirection.Descending
+    queryOptions.OrderBy.Properties[0].Name; // LastName
+    queryOptions.OrderBy.Properties[0].RawValue; // "LastName desc"
+    queryOptions.OrderBy.Properties[1].Direction; // OrderByDirection.Ascending
+    queryOptions.OrderBy.Properties[1].Name; // FirstName
+    queryOptions.OrderBy.Properties[1].RawValue; // "FirstName"
+
 ### Supported OData Query Options
 
-The [OData Query Options](http://www.odata.org/documentation/odata-version-3-0/odata-version-3-0-core-protocol/#1023_Querying_Collections) specify the following query options. Net.Http.WebApi.OData currently supports them if ticked:
+Net.Http.WebApi.OData is currently built to support OData 3.0, the [OData Query Options](http://www.odata.org/documentation/odata-version-3-0/odata-version-3-0-core-protocol/#1023_Querying_Collections) specify the following query options and Net.Http.WebApi.OData currently supports them if ticked:
 
 #### $filter
 

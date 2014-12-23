@@ -59,9 +59,11 @@ The `ODataQueryOptions.OrderBy` would be as follows:
 
     queryOptions.OrderBy.RawValue; // "$orderby=LastName desc,FirstName"
     queryOptions.OrderBy.Properties.Count; // 2
+
     queryOptions.OrderBy.Properties[0].Direction; // OrderByDirection.Descending
     queryOptions.OrderBy.Properties[0].Name; // LastName
     queryOptions.OrderBy.Properties[0].RawValue; // "LastName desc"
+
     queryOptions.OrderBy.Properties[1].Direction; // OrderByDirection.Ascending
     queryOptions.OrderBy.Properties[1].Name; // FirstName
     queryOptions.OrderBy.Properties[1].RawValue; // "FirstName"

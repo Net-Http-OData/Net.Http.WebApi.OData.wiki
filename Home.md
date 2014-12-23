@@ -49,24 +49,24 @@ Consider the following OData query:
 
 The `ODataQueryOptions.Select` would be as follows:
 
-    queryOptions.Select.RawValue; // "$select=FirstName,LastName,DateOfBirth"
+    queryOptions.Select.RawValue;         // "$select=FirstName,LastName,DateOfBirth"
     queryOptions.Select.Properties.Count; // 3
-    queryOptions.Select.Properties[0]; // "FirstName"
-    queryOptions.Select.Properties[1]; // "LastName"
-    queryOptions.Select.Properties[2]; // "DateOfBirth"
+    queryOptions.Select.Properties[0];    // "FirstName"
+    queryOptions.Select.Properties[1];    // "LastName"
+    queryOptions.Select.Properties[2];    // "DateOfBirth"
 
 The `ODataQueryOptions.OrderBy` would be as follows:
 
-    queryOptions.OrderBy.RawValue; // "$orderby=LastName desc,FirstName"
-    queryOptions.OrderBy.Properties.Count; // 2
+    queryOptions.OrderBy.RawValue;                // "$orderby=LastName desc,FirstName"
+    queryOptions.OrderBy.Properties.Count;        // 2
 
     queryOptions.OrderBy.Properties[0].Direction; // OrderByDirection.Descending
-    queryOptions.OrderBy.Properties[0].Name; // LastName
-    queryOptions.OrderBy.Properties[0].RawValue; // "LastName desc"
+    queryOptions.OrderBy.Properties[0].Name;      // LastName
+    queryOptions.OrderBy.Properties[0].RawValue;  // "LastName desc"
 
     queryOptions.OrderBy.Properties[1].Direction; // OrderByDirection.Ascending
-    queryOptions.OrderBy.Properties[1].Name; // FirstName
-    queryOptions.OrderBy.Properties[1].RawValue; // "FirstName"
+    queryOptions.OrderBy.Properties[1].Name;      // FirstName
+    queryOptions.OrderBy.Properties[1].RawValue;  // "FirstName"
 
 ### Supported OData Query Options
 

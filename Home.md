@@ -84,7 +84,7 @@ Net.Http.WebApi.OData is currently built to support OData 3.0, the [OData Query 
 - [x] le
 - [x] and
 - [x] or
-- [x] not (_from 3.1.0 onwards_)
+- [x] not
 
 ##### Arithmetic Operators
 
@@ -96,7 +96,7 @@ Net.Http.WebApi.OData is currently built to support OData 3.0, the [OData Query 
 
 #### Grouping Operators
 
-- [x] `()` Precedence Grouping (_from 3.1.0 onwards_)
+- [x] `()` Precedence Grouping
 
 ##### String Functions
 
@@ -110,7 +110,7 @@ Net.Http.WebApi.OData is currently built to support OData 3.0, the [OData Query 
 - [x] tolower
 - [x] toupper
 - [x] trim
-- [x] concat (_from 3.1.0 onwards_)
+- [x] concat
 
 ##### Date Functions
 

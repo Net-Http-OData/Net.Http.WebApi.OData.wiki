@@ -129,8 +129,8 @@ Net.Http.WebApi.OData is currently built to support OData 3.0, the [OData Query 
 
 ##### Type Functions
 
-- [ ] IsOf
-- [ ] Cast
+- [ ] IsOf _Coming in 3.3.0_
+- [ ] Cast _Coming in 3.3.0_
 
 #### $expand
 

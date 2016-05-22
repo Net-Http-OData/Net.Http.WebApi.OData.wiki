@@ -78,7 +78,12 @@ Net.Http.WebApi.OData is currently built to support OData 3.0, the [OData Query 
 
 ##### Logical Operators
 
-- [x] eq
+Operator|Net.Http.WebApi.OData 3.3.x|Net.Http.WebApi.OData 4.x
+--- | --- | ---
+eq|[x]|[x]
+eq|[x]|[x]
+eq|[x]|[x]
+eq|[x]|[x]
 - [x] ne
 - [x] gt
 - [x] ge

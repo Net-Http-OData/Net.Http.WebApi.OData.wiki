@@ -80,96 +80,127 @@ Net.Http.WebApi.OData is currently built to support OData 3.0, the [OData Query 
 
 Operator|Net.Http.WebApi.OData 3.3.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
-eq|[x]|[x]
-eq|[x]|[x]
-eq|[x]|[x]
-eq|[x]|[x]
-- [x] ne
-- [x] gt
-- [x] ge
-- [x] lt
-- [x] le
-- [x] and
-- [x] or
-- [x] not
+eq | Supported | Supported
+ne | Supported | Supported
+gt | Supported | Supported
+ge | Supported | Supported
+lt | Supported | Supported
+le | Supported | Supported
+and | Supported | Supported
+or | Supported | Supported
+not | Supported | Supported
 
 ##### Arithmetic Operators
 
-- [x] add
-- [x] sub
-- [x] mul
-- [x] div
-- [x] mod
+Operator|Net.Http.WebApi.OData 3.3.x|Net.Http.WebApi.OData 4.x
+--- | --- | ---
+add | Supported | Supported
+sub | Supported | Supported
+mul | Supported | Supported
+div | Supported | Supported
+mod | Supported | Supported
 
 #### Grouping Operators
 
-- [x] `()` Precedence Grouping
+Operator|Net.Http.WebApi.OData 3.3.x|Net.Http.WebApi.OData 4.x
+--- | --- | ---
+`()` Precedence Grouping | Supported | Supported
 
 ##### String Functions
 
-- [x] substringof
-- [x] endswith
-- [x] startswith
-- [x] length
-- [x] indexof
-- [x] replace
-- [x] substring
-- [x] tolower
-- [x] toupper
-- [x] trim
-- [x] concat
+Operator|Net.Http.WebApi.OData 3.3.x|Net.Http.WebApi.OData 4.x
+--- | --- | ---
+substringof | Supported | _replaced by `contains`_
+endswith | Supported | Supported
+startswith | Supported | Supported
+length | Supported | Supported
+indexof | Supported | Supported
+replace | Supported | Supported
+substring | Supported | Supported
+tolower | Supported | Supported
+toupper | Supported | Supported
+trim | Supported | Supported
+concat | Supported | Supported
+contains | _use `substringof`_ | Supported
 
 ##### Date Functions
 
-- [x] year
-- [x] month
-- [x] day
-- [x] hour
-- [x] minute
-- [x] second
+Operator|Net.Http.WebApi.OData 3.3.x|Net.Http.WebApi.OData 4.x
+--- | --- | ---
+year | Supported | Supported
+month | Supported | Supported
+day | Supported | Supported
+hour | Supported | Supported
+minute | Supported | Supported
+second | Supported | Supported
 
 ##### Math Functions
 
-- [x] round
-- [x] floor
-- [x] ceiling
+Operator|Net.Http.WebApi.OData 3.3.x|Net.Http.WebApi.OData 4.x
+--- | --- | ---
+round | Supported | Supported
+floor | Supported | Supported
+ceiling | Supported | Supported
 
 ##### Type Functions
 
-- [x] IsOf
-- [x] Cast
+Operator|Net.Http.WebApi.OData 3.3.x|Net.Http.WebApi.OData 4.x
+--- | --- | ---
+IsOf | Supported | Supported
+Cast | Supported | Supported
 
 #### $expand
 
-- [x] `$expand=Orders`
+Operator|Net.Http.WebApi.OData 3.3.x|Net.Http.WebApi.OData 4.x
+--- | --- | ---
+`$expand=Orders` | Supported | Supported
 
 #### $select
 
-- [x] wildcard `$select=*`
-- [x] properties `$select=Name, DateOfBirth`
-- [ ] nested properties `$select=Address.Postcode`
+Operator|Net.Http.WebApi.OData 3.3.x|Net.Http.WebApi.OData 4.x
+--- | --- | ---
+wildcard `$select=*` | Supported | Supported
+properties `$select=Name, DateOfBirth` | Supported | Supported
+nested properties `$select=Address.Postcode` | - | -
 
 #### $orderby
 
-- [x] asc `$orderby=Name asc`
-- [x] desc `$orderby=Name desc`
+Operator|Net.Http.WebApi.OData 3.3.x|Net.Http.WebApi.OData 4.x
+--- | --- | ---
+asc `$orderby=Name asc` | Supported | Supported
+desc `$orderby=Name desc` | Supported | Supported
 
 #### $top
 
-- [x] `$top=5`
+Operator|Net.Http.WebApi.OData 3.3.x|Net.Http.WebApi.OData 4.x
+--- | --- | ---
+`$top=5` | Supported | Supported
 
 #### $skip
 
-- [x] `$skip=10`
+Operator|Net.Http.WebApi.OData 3.3.x|Net.Http.WebApi.OData 4.x
+--- | --- | ---
+`$skip=10` | Supported | Supported
 
 #### $inlinecount
 
-- [x] `$inlinecount=allpages`
-- [x] `$inlinecount=none`
+Operator|Net.Http.WebApi.OData 3.3.x|Net.Http.WebApi.OData 4.x
+--- | --- | ---
+`$inlinecount=allpages` | Supported | _replaced by `$count=true`_
+`$inlinecount=none` | Supported | _replaced by `$count=false`_
+
+#### $count
+
+Operator|Net.Http.WebApi.OData 3.3.x|Net.Http.WebApi.OData 4.x
+--- | --- | ---
+`$count=true` | _use `$inlinecount=allpages`_ | Supported
+`$count=false` | _use `$inlinecount=none`_ | Supported
 
 #### $format
 
-- [x] `$format=atom`
-- [x] `$format=json`
-- [x] `$format=xml`
-- [x] `$format=...` where `...` is `application/?`
+Operator|Net.Http.WebApi.OData 3.3.x|Net.Http.WebApi.OData 4.x
+--- | --- | ---
+`$format=atom` | Supported | Supported
+`$format=json` | Supported | Supported
+`$format=xml` | Supported | Supported
+`$format=...` where `...` is `application/?` | Supported | Supported

@@ -133,6 +133,10 @@ day | Supported | Supported
 hour | Supported | Supported
 minute | Supported | Supported
 second | Supported | Supported
+now | - | Supported
+mindatetime | - | Supported
+maxdatetime | - | Supported
+fractionalseconds | - | Supported
 
 ##### Math Functions
 
@@ -182,13 +186,6 @@ Operator|Net.Http.WebApi.OData 3.3.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
 `$skip=10` | Supported | Supported
 
-#### $inlinecount
-
-Operator|Net.Http.WebApi.OData 3.3.x|Net.Http.WebApi.OData 4.x
---- | --- | ---
-`$inlinecount=allpages` | Supported | _replaced by `$count=true`_
-`$inlinecount=none` | Supported | _replaced by `$count=false`_
-
 #### $count
 
 Operator|Net.Http.WebApi.OData 3.3.x|Net.Http.WebApi.OData 4.x
@@ -196,6 +193,12 @@ Operator|Net.Http.WebApi.OData 3.3.x|Net.Http.WebApi.OData 4.x
 `$count=true` | _use `$inlinecount=allpages`_ | Supported
 `$count=false` | _use `$inlinecount=none`_ | Supported
 
+#### $inlinecount
+
+Operator|Net.Http.WebApi.OData 3.3.x|Net.Http.WebApi.OData 4.x
+--- | --- | ---
+`$inlinecount=allpages` | Supported | _replaced by `$count=true`_
+`$inlinecount=none` | Supported | _replaced by `$count=false`_
 #### $format
 
 Operator|Net.Http.WebApi.OData 3.3.x|Net.Http.WebApi.OData 4.x

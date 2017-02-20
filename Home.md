@@ -78,7 +78,7 @@ Net.Http.WebApi.OData is currently built to support OData 3.0, the [OData Query 
 
 ##### Logical Operators
 
-Operator|Net.Http.WebApi.OData 3.3.x|Net.Http.WebApi.OData 4.x
+Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
 eq | Supported | Supported
 ne | Supported | Supported
@@ -92,7 +92,7 @@ not | Supported | Supported
 
 ##### Arithmetic Operators
 
-Operator|Net.Http.WebApi.OData 3.3.x|Net.Http.WebApi.OData 4.x
+Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
 add | Supported | Supported
 sub | Supported | Supported
@@ -102,13 +102,13 @@ mod | Supported | Supported
 
 #### Grouping Operators
 
-Operator|Net.Http.WebApi.OData 3.3.x|Net.Http.WebApi.OData 4.x
+Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
 `()` Precedence Grouping | Supported | Supported
 
 ##### String Functions
 
-Operator|Net.Http.WebApi.OData 3.3.x|Net.Http.WebApi.OData 4.x
+Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
 substringof | Supported | _replaced by `contains`_
 endswith | Supported | Supported
@@ -125,7 +125,7 @@ contains | _use `substringof`_ | Supported
 
 ##### Date Functions
 
-Operator|Net.Http.WebApi.OData 3.3.x|Net.Http.WebApi.OData 4.x
+Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
 year | Supported | Supported
 month | Supported | Supported
@@ -140,7 +140,7 @@ fractionalseconds | - | Supported
 
 ##### Math Functions
 
-Operator|Net.Http.WebApi.OData 3.3.x|Net.Http.WebApi.OData 4.x
+Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
 round | Supported | Supported
 floor | Supported | Supported
@@ -148,20 +148,20 @@ ceiling | Supported | Supported
 
 ##### Type Functions
 
-Operator|Net.Http.WebApi.OData 3.3.x|Net.Http.WebApi.OData 4.x
+Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
 IsOf | Supported | Supported
 Cast | Supported | Supported
 
 #### $expand
 
-Operator|Net.Http.WebApi.OData 3.3.x|Net.Http.WebApi.OData 4.x
+Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
 `$expand=Orders` | Supported | Supported
 
 #### $select
 
-Operator|Net.Http.WebApi.OData 3.3.x|Net.Http.WebApi.OData 4.x
+Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
 wildcard `$select=*` | Supported | Supported
 properties `$select=Name, DateOfBirth` | Supported | Supported
@@ -169,39 +169,39 @@ nested properties `$select=Address.Postcode` | - | -
 
 #### $orderby
 
-Operator|Net.Http.WebApi.OData 3.3.x|Net.Http.WebApi.OData 4.x
+Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
 asc `$orderby=Name asc` | Supported | Supported
 desc `$orderby=Name desc` | Supported | Supported
 
 #### $top
 
-Operator|Net.Http.WebApi.OData 3.3.x|Net.Http.WebApi.OData 4.x
+Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
 `$top=5` | Supported | Supported
 
 #### $skip
 
-Operator|Net.Http.WebApi.OData 3.3.x|Net.Http.WebApi.OData 4.x
+Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
 `$skip=10` | Supported | Supported
 
 #### $count
 
-Operator|Net.Http.WebApi.OData 3.3.x|Net.Http.WebApi.OData 4.x
+Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
 `$count=true` | _use `$inlinecount=allpages`_ | Supported
 `$count=false` | _use `$inlinecount=none`_ | Supported
 
 #### $inlinecount
 
-Operator|Net.Http.WebApi.OData 3.3.x|Net.Http.WebApi.OData 4.x
+Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
 `$inlinecount=allpages` | Supported | _replaced by `$count=true`_
 `$inlinecount=none` | Supported | _replaced by `$count=false`_
 #### $format
 
-Operator|Net.Http.WebApi.OData 3.3.x|Net.Http.WebApi.OData 4.x
+Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
 `$format=atom` | Supported | Supported
 `$format=json` | Supported | Supported

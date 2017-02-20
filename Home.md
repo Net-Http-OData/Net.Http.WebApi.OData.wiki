@@ -72,8 +72,6 @@ The `ODataQueryOptions.OrderBy` would be as follows:
 
 ### Supported OData Query Options
 
-Net.Http.WebApi.OData is currently built to support OData 3.0, the [OData Query Options](http://www.odata.org/documentation/odata-version-3-0/odata-version-3-0-core-protocol/#1023_Querying_Collections) specify the following query options and Net.Http.WebApi.OData currently supports them if ticked:
-
 #### $filter
 
 ##### Logical Operators

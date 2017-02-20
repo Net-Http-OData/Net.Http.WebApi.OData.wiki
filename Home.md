@@ -209,14 +209,26 @@ Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 `$format=xml` | implemented | implemented
 `$format=...` where `...` is `application/?` | implemented | implemented
 
+#### Entity Key
+
+URI Path|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
+--- | --- | ---
+`/Products(1)` | not implemented | not implemented
+
+#### $value
+
+URI Path|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
+--- | --- | ---
+`/Products(1)/Name/$value` | not implemented | not implemented
+
 #### $links
 
 URI Path|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
-`/$links/` | not implemented | not implemented
+`/Products(0)/$links/Orders` | not implemented | not implemented
 
 #### $count
 
 URI Path|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
-`/$count` | not implemented | not implemented 
+`/Products/$count` | not implemented | not implemented 

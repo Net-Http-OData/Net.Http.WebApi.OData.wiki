@@ -213,6 +213,12 @@ URI Path|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
 `/Products(1)` | not implemented | not implemented
 
+#### Single Property
+
+URI Path|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
+--- | --- | ---
+`/Products(1)/Name` | not implemented | not implemented
+
 #### $value
 
 URI Path|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x

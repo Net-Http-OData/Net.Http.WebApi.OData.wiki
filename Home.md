@@ -80,130 +80,143 @@ Net.Http.WebApi.OData is currently built to support OData 3.0, the [OData Query 
 
 Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
-eq | Supported | Supported
-ne | Supported | Supported
-gt | Supported | Supported
-ge | Supported | Supported
-lt | Supported | Supported
-le | Supported | Supported
-and | Supported | Supported
-or | Supported | Supported
-not | Supported | Supported
+eq | implemented | implemented
+ne | implemented | implemented
+gt | implemented | implemented
+ge | implemented | implemented
+lt | implemented | implemented
+le | implemented | implemented
+and | implemented | implemented
+or | implemented | implemented
+not | implemented | implemented
 
 ##### Arithmetic Operators
 
 Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
-add | Supported | Supported
-sub | Supported | Supported
-mul | Supported | Supported
-div | Supported | Supported
-mod | Supported | Supported
+add | implemented | implemented
+sub | implemented | implemented
+mul | implemented | implemented
+div | implemented | implemented
+mod | implemented | implemented
 
 #### Grouping Operators
 
 Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
-`()` Precedence Grouping | Supported | Supported
+`()` Precedence Grouping | implemented | implemented
 
 ##### String Functions
 
 Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
-substringof | Supported | _replaced by `contains`_
-endswith | Supported | Supported
-startswith | Supported | Supported
-length | Supported | Supported
-indexof | Supported | Supported
-replace | Supported | Supported
-substring | Supported | Supported
-tolower | Supported | Supported
-toupper | Supported | Supported
-trim | Supported | Supported
-concat | Supported | Supported
-contains | _use `substringof`_ | Supported
+substringof | implemented | _not in spec (use `contains`)_
+endswith | implemented | implemented
+startswith | implemented | implemented
+length | implemented | implemented
+indexof | implemented | implemented
+replace | implemented | implemented
+substring | implemented | implemented
+tolower | implemented | implemented
+toupper | implemented | implemented
+trim | implemented | implemented
+concat | implemented | implemented
+contains | _not in spec (use `substringof`)_ | implemented
 
 ##### Date Functions
 
 Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
-year | Supported | Supported
-month | Supported | Supported
-day | Supported | Supported
-hour | Supported | Supported
-minute | Supported | Supported
-second | Supported | Supported
-now | - | Supported
-mindatetime | - | Supported
-maxdatetime | - | Supported
-fractionalseconds | - | Supported
+day | implemented | implemented
+hour | implemented | implemented
+minute | implemented | implemented
+month | implemented | implemented
+second | implemented | implemented
+year | implemented | implemented
+now | _not in spec_ | implemented
+mindatetime | _not in spec_ | implemented
+maxdatetime | _not in spec_ | implemented
+fractionalseconds | _not in spec_ | implemented
 
 ##### Math Functions
 
 Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
-round | Supported | Supported
-floor | Supported | Supported
-ceiling | Supported | Supported
+round | implemented | implemented
+floor | implemented | implemented
+ceiling | implemented | implemented
 
 ##### Type Functions
 
 Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
-IsOf | Supported | Supported
-Cast | Supported | Supported
+IsOf | implemented | implemented
+Cast | implemented | implemented
 
 #### $expand
 
 Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
-`$expand=Orders` | Supported | Supported
+`$expand=Orders` | implemented | implemented
 
 #### $select
 
 Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
-wildcard `$select=*` | Supported | Supported
-properties `$select=Name, DateOfBirth` | Supported | Supported
-nested properties `$select=Address.Postcode` | - | -
+wildcard `$select=*` | implemented | implemented
+properties `$select=Name, DateOfBirth` | implemented | implemented
+nested properties `$select=Address.Postcode` | not implemented | not implemented
 
 #### $orderby
 
 Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
-asc `$orderby=Name asc` | Supported | Supported
-desc `$orderby=Name desc` | Supported | Supported
+asc `$orderby=Name asc` | implemented | implemented
+desc `$orderby=Name desc` | implemented | implemented
 
 #### $top
 
 Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
-`$top=5` | Supported | Supported
+`$top=5` | implemented | implemented
 
 #### $skip
 
 Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
-`$skip=10` | Supported | Supported
+`$skip=10` | implemented | implemented
 
 #### $count
 
 Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
-`$count=true` | _use `$inlinecount=allpages`_ | Supported
-`$count=false` | _use `$inlinecount=none`_ | Supported
+`$count=true` | _not in spec (use `$inlinecount=allpages`)_ | implemented
+`$count=false` | _not in spec (use `$inlinecount=none`)_ | implemented
 
 #### $inlinecount
 
 Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
-`$inlinecount=allpages` | Supported | _replaced by `$count=true`_
-`$inlinecount=none` | Supported | _replaced by `$count=false`_
+`$inlinecount=allpages` | implemented | _not in spec (replaced by `$count=true`)_
+`$inlinecount=none` | implemented | _not in spec (replaced by `$count=false`)_
+
 #### $format
 
 Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
-`$format=atom` | Supported | Supported
-`$format=json` | Supported | Supported
-`$format=xml` | Supported | Supported
-`$format=...` where `...` is `application/?` | Supported | Supported
+`$format=atom` | implemented | implemented
+`$format=json` | implemented | implemented
+`$format=xml` | implemented | implemented
+`$format=...` where `...` is `application/?` | implemented | implemented
+
+#### $links
+
+URI Path|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
+--- | --- | ---
+`/$links/` | not implemented | not implemented
+
+#### $count
+
+URI Path|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
+--- | --- | ---
+`/$count` | not implemented | not implemented 

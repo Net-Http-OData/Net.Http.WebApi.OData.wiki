@@ -126,11 +126,16 @@ contains | _not in spec (use `substringof`)_ | implemented
 Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
 day | implemented | implemented
+days | not implemented | not implemented
 hour | implemented | implemented
 minute | implemented | implemented
+minutes | not implemented | not implemented
 month | implemented | implemented
+months | not implemented | not implemented
 second | implemented | implemented
+seconds | not implemented | not implemented
 year | implemented | implemented
+years | not implemented | not implemented
 now | _not in spec_ | implemented
 mindatetime | _not in spec_ | implemented
 maxdatetime | _not in spec_ | implemented

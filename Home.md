@@ -156,39 +156,6 @@ Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 IsOf | implemented | implemented
 Cast | implemented | implemented
 
-#### $expand
-
-Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
---- | --- | ---
-`$expand=Orders` | implemented | implemented
-
-#### $select
-
-Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
---- | --- | ---
-wildcard `$select=*` | implemented | implemented
-properties `$select=Name, DateOfBirth` | implemented | implemented
-nested properties `$select=Address.Postcode` | not implemented | not implemented
-
-#### $orderby
-
-Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
---- | --- | ---
-asc `$orderby=Name asc` | implemented | implemented
-desc `$orderby=Name desc` | implemented | implemented
-
-#### $top
-
-Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
---- | --- | ---
-`$top=5` | implemented | implemented
-
-#### $skip
-
-Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
---- | --- | ---
-`$skip=10` | implemented | implemented
-
 #### $count
 
 Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
@@ -196,12 +163,11 @@ Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 `$count=true` | _not in spec (use `$inlinecount=allpages`)_ | implemented
 `$count=false` | _not in spec (use `$inlinecount=none`)_ | implemented
 
-#### $inlinecount
+#### $expand
 
 Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
-`$inlinecount=allpages` | implemented | _not in spec (replaced by `$count=true`)_
-`$inlinecount=none` | implemented | _not in spec (replaced by `$count=false`)_
+`$expand=Orders` | implemented | implemented
 
 #### $format
 
@@ -211,6 +177,40 @@ Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 `$format=json` | implemented | implemented
 `$format=xml` | implemented | implemented
 `$format=...` where `...` is `application/?` | implemented | implemented
+
+#### $inlinecount
+
+Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
+--- | --- | ---
+`$inlinecount=allpages` | implemented | _not in spec (replaced by `$count=true`)_
+`$inlinecount=none` | implemented | _not in spec (replaced by `$count=false`)_
+
+#### $orderby
+
+Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
+--- | --- | ---
+asc `$orderby=Name asc` | implemented | implemented
+desc `$orderby=Name desc` | implemented | implemented
+
+#### $select
+
+Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
+--- | --- | ---
+wildcard `$select=*` | implemented | implemented
+properties `$select=Name, DateOfBirth` | implemented | implemented
+nested properties `$select=Address.Postcode` | not implemented | not implemented
+
+#### $skip
+
+Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
+--- | --- | ---
+`$skip=10` | implemented | implemented
+
+#### $top
+
+Operator|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
+--- | --- | ---
+`$top=5` | implemented | implemented
 
 #### Entity Key
 
@@ -236,8 +236,9 @@ URI Path|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
 `/Products(0)/$links/Orders` | not implemented | not implemented
 
-#### $count
+#### $count (collection)
 
 URI Path|Net.Http.WebApi.OData 3.4.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
 `/Products/$count` | not implemented | not implemented 
+`/Products/$count gt 0` | not implemented | not implemented 

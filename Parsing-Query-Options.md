@@ -1,0 +1,1 @@
+The library contains a base class for helping parse OData Query Expressions, you can inherit from it to simplify the parsing logic. The class is `AbstractFilterBinder` in the namespace `Net.Http.WebApi.OData.Query.Binders`.

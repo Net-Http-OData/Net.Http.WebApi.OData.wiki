@@ -13,6 +13,7 @@ le | implemented | implemented
 and | implemented | implemented
 or | implemented | implemented
 not | implemented | implemented
+has | _not in spec_ | not implemented (yet)
 
 ##### Arithmetic Operators
 

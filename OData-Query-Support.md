@@ -1,3 +1,5 @@
+The following parts of the OData specification are supported (or not) by the library.
+
 #### $filter
 
 ##### Logical Operators

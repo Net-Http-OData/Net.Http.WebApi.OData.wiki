@@ -1,8 +1,23 @@
 The following parts of the OData specification are supported (or not) by the library.
 
-#### $filter
+## $count / $inlinecount
 
-##### Logical Operators
+Operator|Net.Http.WebApi.OData 3.5.x|Net.Http.WebApi.OData 4.x
+--- | --- | ---
+`$count=true` | _not in spec (use `$inlinecount=allpages`)_ | implemented
+`$count=false` | _not in spec (use `$inlinecount=none`)_ | implemented
+`$inlinecount=allpages` | implemented | _not in spec (replaced by `$count=true`)_
+`$inlinecount=none` | implemented | _not in spec (replaced by `$count=false`)_
+
+## $expand
+
+Operator|Net.Http.WebApi.OData 3.5.x|Net.Http.WebApi.OData 4.x
+--- | --- | ---
+`$expand=Orders` | implemented | implemented
+
+## $filter
+
+### Logical Operators
 
 Operator|Net.Http.WebApi.OData 3.5.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
@@ -17,7 +32,7 @@ or | implemented | implemented
 not | implemented | implemented
 has | _not in spec_ | not implemented (yet)
 
-##### Arithmetic Operators
+### Arithmetic Operators
 
 Operator|Net.Http.WebApi.OData 3.5.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
@@ -27,13 +42,13 @@ mul | implemented | implemented
 div | implemented | implemented
 mod | implemented | implemented
 
-#### Grouping Operators
+### Grouping Operators
 
 Operator|Net.Http.WebApi.OData 3.5.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
 `()` Precedence Grouping | implemented | implemented
 
-##### String Functions
+### String Functions
 
 Operator|Net.Http.WebApi.OData 3.5.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
@@ -50,7 +65,7 @@ trim | implemented | implemented
 concat | implemented | implemented
 contains | _not in spec (use `substringof`)_ | implemented
 
-##### Date Functions
+### Date Functions
 
 Operator|Net.Http.WebApi.OData 3.5.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
@@ -70,7 +85,7 @@ mindatetime | _not in spec_ | implemented
 maxdatetime | _not in spec_ | implemented
 fractionalseconds | _not in spec_ | implemented
 
-##### Math Functions
+### Math Functions
 
 Operator|Net.Http.WebApi.OData 3.5.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
@@ -78,50 +93,30 @@ round | implemented | implemented
 floor | implemented | implemented
 ceiling | implemented | implemented
 
-##### Type Functions
+### Type Functions
 
 Operator|Net.Http.WebApi.OData 3.5.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
 IsOf | implemented | implemented
 Cast | implemented | implemented
 
-#### $count
-
-Operator|Net.Http.WebApi.OData 3.5.x|Net.Http.WebApi.OData 4.x
---- | --- | ---
-`$count=true` | _not in spec (use `$inlinecount=allpages`)_ | implemented
-`$count=false` | _not in spec (use `$inlinecount=none`)_ | implemented
-
-#### $expand
-
-Operator|Net.Http.WebApi.OData 3.5.x|Net.Http.WebApi.OData 4.x
---- | --- | ---
-`$expand=Orders` | implemented | implemented
-
-#### $format
+## $format
 
 Operator|Net.Http.WebApi.OData 3.5.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
 `$format=atom` | implemented | implemented
 `$format=json` | implemented | implemented
 `$format=xml` | implemented | implemented
-`$format=...` where `...` is `application/?` | implemented | implemented
+`$format=application/...` | implemented | implemented
 
-#### $inlinecount
-
-Operator|Net.Http.WebApi.OData 3.5.x|Net.Http.WebApi.OData 4.x
---- | --- | ---
-`$inlinecount=allpages` | implemented | _not in spec (replaced by `$count=true`)_
-`$inlinecount=none` | implemented | _not in spec (replaced by `$count=false`)_
-
-#### $orderby
+## $orderby
 
 Operator|Net.Http.WebApi.OData 3.5.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
 asc `$orderby=Name asc` | implemented | implemented
 desc `$orderby=Name desc` | implemented | implemented
 
-#### $select
+## $select
 
 Operator|Net.Http.WebApi.OData 3.5.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
@@ -129,45 +124,45 @@ wildcard `$select=*` | implemented | implemented
 properties `$select=Name, DateOfBirth` | implemented | implemented
 nested properties `$select=Address.Postcode` | not implemented | not implemented
 
-#### $skip
+## $skip
 
 Operator|Net.Http.WebApi.OData 3.5.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
 `$skip=10` | implemented | implemented
 
-#### $top
+## $top
 
 Operator|Net.Http.WebApi.OData 3.5.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
 `$top=5` | implemented | implemented
 
-#### Entity Key
+## Entity Key
 
 URI Path|Net.Http.WebApi.OData 3.5.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
 `/Products(1)` | not implemented | not implemented
 
-#### Single Property
+## Single Property
 
 URI Path|Net.Http.WebApi.OData 3.5.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
 `/Products(1)/Name` | not implemented | not implemented
 
-#### $value
+## $count (collection)
 
 URI Path|Net.Http.WebApi.OData 3.5.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
-`/Products(1)/Name/$value` | not implemented | not implemented
+`/Products/$count` | not implemented (yet) | not implemented (yet)
+`/Products/$count gt 0` | not implemented | not implemented
 
-#### $links
+## $links
 
 URI Path|Net.Http.WebApi.OData 3.5.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
 `/Products(0)/$links/Orders` | not implemented | not implemented
 
-#### $count (collection)
+## $value
 
 URI Path|Net.Http.WebApi.OData 3.5.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
-`/Products/$count` | not implemented | not implemented 
-`/Products/$count gt 0` | not implemented | not implemented 
+`/Products(1)/Name/$value` | not implemented | not implemented

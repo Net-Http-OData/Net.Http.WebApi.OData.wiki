@@ -35,3 +35,5 @@ In your controller, define a Get method which accepts a single parameter of `ODa
     {
         // Implement query logic.
     }
+
+Next: [Parsing Query Options](Parsing Query Options)

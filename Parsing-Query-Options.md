@@ -8,11 +8,11 @@ In this instance, 3 OData Query Options are specified:
 * $filter
 * $orderby
 
-### Select
+## Select
 
 The `ODataQueryOptions.Select` property represents the `$select` query option and contains the following:
 
-#### Properties
+### Properties
 
 Properties contains the property references (expressed as `EdmProperty` objects) used in the Customer entity set.
 
@@ -21,17 +21,17 @@ Properties contains the property references (expressed as `EdmProperty` objects)
     queryOptions.Select.Properties[1].Name;             // "LastName"
     queryOptions.Select.Properties[2].Name;             // "DateOfBirth"
 
-#### Raw Value
+### Raw Value
 
 Raw Value is the URL decoded original value from the query string.
 
     queryOptions.Select.RawValue;                       // "$select=FirstName,LastName,DateOfBirth"
 
-### Filter
+## Filter
 
 The `ODataQueryOptions.Filter` property represents the `$filter` query option and contains the following:
 
-#### Expression
+### Expression
 
 The expression is an object graph which represents the query as `QueryNode` instances. There are a number of types of Query Node and the `QueryNodeKind` enumeration lists them. In our example above, we have a simple binary expression which would be represented as follows:
 
@@ -46,7 +46,7 @@ Firstly we need to know what kind of expression we are dealing with.
     // Cast the expression as the indicated kind
     var binaryOperatorNode = ((BinaryOperatorNode)queryOptions.Filter.Expression);
 
-#### Binary Operator Node
+### Binary Operator Node
 
 A Binary node has 3 properties, the left and right sides of the expression and an operator.
 
@@ -54,17 +54,32 @@ A Binary node has 3 properties, the left and right sides of the expression and a
     binaryOperatorNode.OperatorKind;                   // BinaryOperatorKind.GreaterThan (since we specified gt)
     binaryOperatorNode.Right;                          // The right query node
 
-#### Raw Value
+We can then check the `QueryNodeKind` of the left and right expressions to know what to cast them as:
+
+    binaryOperatorNode.Left.Kind;                      // QueryNodeKind.PropertyAccess
+    binaryOperatorNode.Right.Kind;                     // QueryNodeKind.Constant
+
+### Constant Node
+
+A Constant node represents a value such as a date, string, integer etc and has 3 properties.
+
+    constantNode.EdmType.Name;                         // EdmPrimitiveType.Date
+    constantNode.LiteralText;                          // 1990-01-01 *this is the URL decoded original value from the query string*
+    constantNode.Value;                                // new DateTime(1990, 01, 01) *The .NET type representing the value*
+
+### Property Access Node
+
+### Raw Value
 
 Raw Value is the URL decoded original value from the query string.
 
     queryOptions.Filter.RawValue;                       // "$filter=DateOfBirth gt 1990-01-01"
 
-### OrderBy
+## OrderBy
 
 The `ODataQueryOptions.OrderBy` property represents the `$orderby` query option and contains the following:
 
-#### Properties
+### Properties
 
 Properties contains the `EdmProperty` property references used in the Customer entity set contained within `OrderByProperty` objects.
 
@@ -79,12 +94,12 @@ Properties contains the `EdmProperty` property references used in the Customer e
     queryOptions.OrderBy.Properties[1].Property.Name;   // FirstName
     queryOptions.OrderBy.Properties[1].RawValue;        // "FirstName"
 
-#### Raw Value
+### Raw Value
 
 Raw Value is the URL decoded original value from the query string.
 
     queryOptions.OrderBy.RawValue;                      // "$orderby=LastName desc,FirstName"
 
-### Query Binders
+## Query Binders
 
 The library contains 3 base classes to help with parsing OData Queries. Although you do not have to use them, they are intended to make it easier to implement parsing logic. The classes are in the namespace `Net.Http.WebApi.OData.Query.Binders`.

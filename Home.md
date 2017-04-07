@@ -36,4 +36,6 @@ In your controller, define a Get method which accepts a single parameter of `ODa
         // Implement query logic.
     }
 
+The `ODataQueryOptions` class contains properties which can be interrogated to understand the specified query.
+
 Next: [Parsing Query Options](https://github.com/TrevorPilley/Net.Http.WebApi.OData/wiki/Parsing-Query-Options)

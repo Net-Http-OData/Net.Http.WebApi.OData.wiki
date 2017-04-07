@@ -1,1 +1,90 @@
-The library contains a base class for helping parse OData Query Expressions, you can inherit from it to simplify the parsing logic. The class is `AbstractFilterBinder` in the namespace `Net.Http.WebApi.OData.Query.Binders`.
+Consider the following OData query:
+
+    http://localhost/api/Customers?$select=FirstName,LastName,DateOfBirth&$filter=DateOfBirth gt 1990-01-01&$orderby=LastName desc,FirstName
+
+In this instance, 3 OData Query Options are specified:
+
+* $select
+* $filter
+* $orderby
+
+### Select
+
+The `ODataQueryOptions.Select` property represents the `$select` query option and contains the following:
+
+#### Properties
+
+Properties contains the property references (expressed as `EdmProperty` objects) used in the Customer entity set.
+
+    queryOptions.Select.Properties.Count;               // 3 properties specified
+    queryOptions.Select.Properties[0].Name;             // "FirstName"
+    queryOptions.Select.Properties[1].Name;             // "LastName"
+    queryOptions.Select.Properties[2].Name;             // "DateOfBirth"
+
+#### Raw Value
+
+Raw Value is the URL decoded original value from the query string.
+
+    queryOptions.Select.RawValue;                       // "$select=FirstName,LastName,DateOfBirth"
+
+### Filter
+
+The `ODataQueryOptions.Filter` property represents the `$filter` query option and contains the following:
+
+#### Expression
+
+The expression is an object graph which represents the query as `QueryNode` instances. There are a number of types of Query Node and the `QueryNodeKind` enumeration lists them. In our example above, we have a simple binary expression which would be represented as follows:
+
+                (BinaryOperatorKind)
+                  ------ gt ------
+          (Left) |                | (Right)
+             DateOfBirth      1990-01-01
+
+Firstly we need to know what kind of expression we are dealing with.
+
+    queryOptions.Filter.Expression.Kind;              // QueryNodeKind.BinaryOperator
+    // Cast the expression as the indicated kind
+    var binaryOperatorNode = ((BinaryOperatorNode)queryOptions.Filter.Expression);
+
+#### Binary Operator Node
+
+A Binary node has 3 properties, the left and right sides of the expression and an operator.
+
+    binaryOperatorNode.Left;                           // The left query node
+    binaryOperatorNode.OperatorKind;                   // BinaryOperatorKind.GreaterThan (since we specified gt)
+    binaryOperatorNode.Right;                          // The right query node
+
+#### Raw Value
+
+Raw Value is the URL decoded original value from the query string.
+
+    queryOptions.Filter.RawValue;                       // "$filter=DateOfBirth gt 1990-01-01"
+
+### OrderBy
+
+The `ODataQueryOptions.OrderBy` property represents the `$orderby` query option and contains the following:
+
+#### Properties
+
+Properties contains the `EdmProperty` property references used in the Customer entity set contained within `OrderByProperty` objects.
+
+    queryOptions.OrderBy.Properties.Count;              // 2 properties specified
+
+    queryOptions.OrderBy.Properties[0].Direction;       // OrderByDirection.Descending
+    queryOptions.OrderBy.Properties[0].Property;        // The Property is an EdmProperty (as per the Select properties)
+    queryOptions.OrderBy.Properties[0].Property.Name;   // LastName
+    queryOptions.OrderBy.Properties[0].RawValue;        // "LastName desc"
+
+    queryOptions.OrderBy.Properties[1].Direction;       // OrderByDirection.Ascending (ascending by default if not specified)
+    queryOptions.OrderBy.Properties[1].Property.Name;   // FirstName
+    queryOptions.OrderBy.Properties[1].RawValue;        // "FirstName"
+
+#### Raw Value
+
+Raw Value is the URL decoded original value from the query string.
+
+    queryOptions.OrderBy.RawValue;                      // "$orderby=LastName desc,FirstName"
+
+### Query Binders
+
+The library contains 3 base classes to help with parsing OData Queries. Although you do not have to use them, they are intended to make it easier to implement parsing logic. The classes are in the namespace `Net.Http.WebApi.OData.Query.Binders`.

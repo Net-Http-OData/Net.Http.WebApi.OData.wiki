@@ -42,32 +42,36 @@ The expression is an object graph which represents the query as `QueryNode` inst
 
 Firstly we need to know what kind of expression we are dealing with.
 
-    queryOptions.Filter.Expression.Kind;              // QueryNodeKind.BinaryOperator
+    queryOptions.Filter.Expression.Kind;                // QueryNodeKind.BinaryOperator
     // Cast the expression as the indicated kind
     var binaryOperatorNode = ((BinaryOperatorNode)queryOptions.Filter.Expression);
 
-### Binary Operator Node
+#### Binary Operator Node
 
 A Binary node has 3 properties, the left and right sides of the expression and an operator.
 
-    binaryOperatorNode.Left;                           // The left query node
-    binaryOperatorNode.OperatorKind;                   // BinaryOperatorKind.GreaterThan (since we specified gt)
-    binaryOperatorNode.Right;                          // The right query node
+    binaryOperatorNode.Left;                            // The left query node
+    binaryOperatorNode.OperatorKind;                    // BinaryOperatorKind.GreaterThan (since we specified gt)
+    binaryOperatorNode.Right;                           // The right query node
 
 We can then check the `QueryNodeKind` of the left and right expressions to know what to cast them as:
 
-    binaryOperatorNode.Left.Kind;                      // QueryNodeKind.PropertyAccess
-    binaryOperatorNode.Right.Kind;                     // QueryNodeKind.Constant
+    binaryOperatorNode.Left.Kind;                       // QueryNodeKind.PropertyAccess
+    binaryOperatorNode.Right.Kind;                      // QueryNodeKind.Constant
 
-### Constant Node
+#### Constant Node
 
 A Constant node represents a value such as a date, string, integer etc and has 3 properties.
 
-    constantNode.EdmType.Name;                         // EdmPrimitiveType.Date
-    constantNode.LiteralText;                          // 1990-01-01 *this is the URL decoded original value from the query string*
-    constantNode.Value;                                // new DateTime(1990, 01, 01) *The .NET type representing the value*
+    constantNode.EdmType.Name;                          // EdmPrimitiveType.Date
+    constantNode.LiteralText;                           // 1990-01-01 *this is the URL decoded original value from the query string*
+    constantNode.Value;                                 // new DateTime(1990, 01, 01) *The .NET type representing the value*
 
-### Property Access Node
+#### Property Access Node
+
+A property access node references the property references (expressed as `EdmProperty` objects) used in the Customer entity set.
+
+    propertyAccessNode.Property.Name;                   // "DateOfBirth"
 
 ### Raw Value
 

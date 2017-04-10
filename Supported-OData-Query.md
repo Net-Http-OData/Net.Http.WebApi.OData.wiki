@@ -30,7 +30,7 @@ le | implemented | implemented
 and | implemented | implemented
 or | implemented | implemented
 not | implemented | implemented
-has | _not in spec_ | not implemented (yet)
+has | _not in spec_ | implemented
 
 ### Arithmetic Operators
 
@@ -140,13 +140,13 @@ Operator|Net.Http.WebApi.OData 3.5.x|Net.Http.WebApi.OData 4.x
 
 URI Path|Net.Http.WebApi.OData 3.5.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
-`/Products(1)` | not implemented | not implemented
+`/Products(1)` | not implemented (yet) | not implemented (yet)
 
 ## Single Property
 
 URI Path|Net.Http.WebApi.OData 3.5.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
-`/Products(1)/Name` | not implemented | not implemented
+`/Products(1)/Name` | not implemented (yet) | not implemented (yet)
 
 ## $count (collection)
 
@@ -165,4 +165,4 @@ URI Path|Net.Http.WebApi.OData 3.5.x|Net.Http.WebApi.OData 4.x
 
 URI Path|Net.Http.WebApi.OData 3.5.x|Net.Http.WebApi.OData 4.x
 --- | --- | ---
-`/Products(1)/Name/$value` | not implemented | not implemented
+`/Products(1)/Name/$value` | not implemented (yet) | not implemented (yet)

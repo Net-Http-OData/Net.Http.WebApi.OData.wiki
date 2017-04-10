@@ -22,4 +22,4 @@ You can use the `ODataValidationSettings` and the Validate extension method to v
         // Implement query logic.
     }
 
-Validate will throw an `ODataException` if the `ODataQueryOptions` contain any values which the service does not allow based upon the specified validation settings.
+Validate will throw an `HttpResponseException` with either `HttpStatusCode.NotImplemented` or `HttpStatusCode.BadRequest` if the `ODataQueryOptions` contain any values which the service does not allow based upon the specified validation settings.

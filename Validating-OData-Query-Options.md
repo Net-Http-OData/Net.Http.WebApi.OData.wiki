@@ -9,7 +9,7 @@ You can use the `ODataValidationSettings` and the Validate extension method to v
             AllowedLogicalOperators = AllowedLogicalOperators.All,
             AllowedQueryOptions = AllowedQueryOptions.Filter
                 | AllowedQueryOptions.Format
-                | AllowedQueryOptions.Count
+                | AllowedQueryOptions.Count // InlineCount in OData 3.0
                 | AllowedQueryOptions.OrderBy
                 | AllowedQueryOptions.Select
                 | AllowedQueryOptions.Skip

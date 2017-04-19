@@ -45,4 +45,4 @@ public IEnumerable<MyClass> Get(ODataQueryOptions queryOptions)
 
 The `ODataQueryOptions` class contains properties which can be interrogated to understand the specified query.
 
-Next: [Parsing Query Options](https://github.com/TrevorPilley/Net.Http.WebApi.OData/wiki/Parsing-Query-Options)
+Next: [Validating OData Query Options](https://github.com/TrevorPilley/Net.Http.WebApi.OData/wiki/Validating-OData-Query-Options)

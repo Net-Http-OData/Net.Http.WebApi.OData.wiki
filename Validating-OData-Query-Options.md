@@ -25,3 +25,5 @@ public IEnumerable<MyClass> Get(ODataQueryOptions queryOptions)
 ```
 
 Validate will throw an `HttpResponseException` with either `HttpStatusCode.NotImplemented` or `HttpStatusCode.BadRequest` if the `ODataQueryOptions` contain any values which the service does not allow based upon the specified validation settings.
+
+Next: [Parsing Query Options](https://github.com/TrevorPilley/Net.Http.WebApi.OData/wiki/Parsing-Query-Options)

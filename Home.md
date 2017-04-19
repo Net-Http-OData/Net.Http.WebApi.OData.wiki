@@ -11,19 +11,21 @@ To use it in your own Web API, firstly install the nuget package:
 
 ### Configuration
 
-    public static class WebApiConfig
+```csharp
+public static class WebApiConfig
+{
+    public static void Register(HttpConfiguration config)
     {
-        public static void Register(HttpConfiguration config)
-        {
-            // Configure routes, etc
+        // Configure routes, etc
 
-            // Build the OData Entity Data Model
-            var entityDataModelBuilder = new EntityDataModelBuilder();
-            entityDataModelBuilder.RegisterEntitySet<Category>("Categories");
-            entityDataModelBuilder.RegisterEntitySet<Product>("Products");
-            entityDataModelBuilder.BuildModel();
-        }
+        // Build the OData Entity Data Model
+        var entityDataModelBuilder = new EntityDataModelBuilder();
+        entityDataModelBuilder.RegisterEntitySet<Category>("Categories");
+        entityDataModelBuilder.RegisterEntitySet<Product>("Products");
+        entityDataModelBuilder.BuildModel();
     }
+}
+```
 
 Note that when you register an Entity Set, you also specify the name of the Entity Set. The name needs to match the URL you intend to use so if you use `http://myservice/api/Products` then register the Entity Set using `.RegisterEntitySet<Product>("Products");`, if you use `http://myservice/api/Product` then register the Entity Set using `.RegisterEntitySet<Product>("Product");`.
 
@@ -31,13 +33,15 @@ Note that when you register an Entity Set, you also specify the name of the Enti
 
 In your controller, define a Get method which accepts a single parameter of `ODataQueryOptions`:
 
-    public IEnumerable<MyClass> Get(ODataQueryOptions queryOptions)
-    {
-        var validationSettings = new ODataValidationSettings { ... };
-        queryOptions.Validate(validationSettings);
+```csharp
+public IEnumerable<MyClass> Get(ODataQueryOptions queryOptions)
+{
+    var validationSettings = new ODataValidationSettings { ... };
+    queryOptions.Validate(validationSettings);
 
-        // Implement query logic.
-    }
+    // Implement query logic.
+}
+```
 
 The `ODataQueryOptions` class contains properties which can be interrogated to understand the specified query.
 

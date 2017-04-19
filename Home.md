@@ -33,6 +33,9 @@ In your controller, define a Get method which accepts a single parameter of `ODa
 
     public IEnumerable<MyClass> Get(ODataQueryOptions queryOptions)
     {
+        var validationSettings = new ODataValidationSettings { ... };
+        queryOptions.Validate(validationSettings);
+
         // Implement query logic.
     }
 

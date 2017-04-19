@@ -1,6 +1,8 @@
 Consider the following OData query:
 
-    http://localhost/api/Customers?$select=FirstName,LastName,DateOfBirth&$filter=DateOfBirth gt 1990-01-01&$orderby=LastName desc,FirstName
+```
+http://localhost/api/Customers?$select=FirstName,LastName,DateOfBirth&$filter=DateOfBirth gt 1990-01-01&$orderby=LastName desc,FirstName
+```
 
 In this instance, 3 OData Query Options are specified:
 
@@ -16,16 +18,20 @@ The `ODataQueryOptions.Select` property represents the `$select` query option an
 
 Properties contains the property references (expressed as `EdmProperty` objects) used in the Customer entity set.
 
-    queryOptions.Select.Properties.Count;               // 3 properties specified
-    queryOptions.Select.Properties[0].Name;             // "FirstName"
-    queryOptions.Select.Properties[1].Name;             // "LastName"
-    queryOptions.Select.Properties[2].Name;             // "DateOfBirth"
+```csharp
+queryOptions.Select.Properties.Count;               // 3 properties specified
+queryOptions.Select.Properties[0].Name;             // "FirstName"
+queryOptions.Select.Properties[1].Name;             // "LastName"
+queryOptions.Select.Properties[2].Name;             // "DateOfBirth"
+```
 
 ### Raw Value
 
 Raw Value is the URL decoded original value from the query string.
 
-    queryOptions.Select.RawValue;                       // "$select=FirstName,LastName,DateOfBirth"
+```csharp
+queryOptions.Select.RawValue;                       // "$select=FirstName,LastName,DateOfBirth"
+```
 
 ## Filter
 
@@ -42,42 +48,54 @@ The expression is an object graph which represents the query as `QueryNode` inst
 
 Firstly we need to know what kind of expression we are dealing with.
 
-    queryOptions.Filter.Expression.Kind;                // QueryNodeKind.BinaryOperator
-    // Cast the expression as the indicated kind
-    var binaryOperatorNode = ((BinaryOperatorNode)queryOptions.Filter.Expression);
+```csharp
+queryOptions.Filter.Expression.Kind;                // QueryNodeKind.BinaryOperator
+// Cast the expression as the indicated kind
+var binaryOperatorNode = ((BinaryOperatorNode)queryOptions.Filter.Expression);
+```
 
 #### Binary Operator Node
 
 A Binary node has 3 properties, the left and right sides of the expression and an operator.
 
-    binaryOperatorNode.Left;                            // The left query node
-    binaryOperatorNode.OperatorKind;                    // BinaryOperatorKind.GreaterThan (since we specified gt)
-    binaryOperatorNode.Right;                           // The right query node
+```csharp
+binaryOperatorNode.Left;                            // The left query node
+binaryOperatorNode.OperatorKind;                    // BinaryOperatorKind.GreaterThan (since we specified gt)
+binaryOperatorNode.Right;                           // The right query node
+```
 
 We can then check the `QueryNodeKind` of the left and right expressions to know what to cast them as:
 
-    binaryOperatorNode.Left.Kind;                       // QueryNodeKind.PropertyAccess
-    binaryOperatorNode.Right.Kind;                      // QueryNodeKind.Constant
+```csharp
+binaryOperatorNode.Left.Kind;                       // QueryNodeKind.PropertyAccess
+binaryOperatorNode.Right.Kind;                      // QueryNodeKind.Constant
+```
 
 #### Constant Node
 
 A Constant node represents a value such as a date, string, integer etc and has 3 properties.
 
-    constantNode.EdmType.Name;                          // EdmPrimitiveType.Date
-    constantNode.LiteralText;                           // 1990-01-01 *this is the URL decoded original value from the query string*
-    constantNode.Value;                                 // new DateTime(1990, 01, 01) *The .NET type representing the value*
+```csharp
+constantNode.EdmType.Name;                          // EdmPrimitiveType.Date
+constantNode.LiteralText;                           // 1990-01-01 *this is the URL decoded original value from the query string*
+constantNode.Value;                                 // new DateTime(1990, 01, 01) *The .NET type representing the value*
+```
 
 #### Property Access Node
 
-A property access node references the property references (expressed as `EdmProperty` objects) used in the Customer entity set.
+A property access node references the property references (expressed as an `EdmProperty` object) used in the Customer entity set.
 
-    propertyAccessNode.Property.Name;                   // "DateOfBirth"
+```csharp
+propertyAccessNode.Property.Name;                   // "DateOfBirth"
+```
 
 ### Raw Value
 
 Raw Value is the URL decoded original value from the query string.
 
-    queryOptions.Filter.RawValue;                       // "$filter=DateOfBirth gt 1990-01-01"
+```csharp
+queryOptions.Filter.RawValue;                       // "$filter=DateOfBirth gt 1990-01-01"
+```
 
 ## OrderBy
 
@@ -87,22 +105,26 @@ The `ODataQueryOptions.OrderBy` property represents the `$orderby` query option 
 
 Properties contains the `EdmProperty` property references used in the Customer entity set contained within `OrderByProperty` objects.
 
-    queryOptions.OrderBy.Properties.Count;              // 2 properties specified
+```csharp
+queryOptions.OrderBy.Properties.Count;              // 2 properties specified
 
-    queryOptions.OrderBy.Properties[0].Direction;       // OrderByDirection.Descending
-    queryOptions.OrderBy.Properties[0].Property;        // The Property is an EdmProperty (as per the Select properties)
-    queryOptions.OrderBy.Properties[0].Property.Name;   // LastName
-    queryOptions.OrderBy.Properties[0].RawValue;        // "LastName desc"
+queryOptions.OrderBy.Properties[0].Direction;       // OrderByDirection.Descending
+queryOptions.OrderBy.Properties[0].Property;        // The Property is an EdmProperty (as per the Select properties)
+queryOptions.OrderBy.Properties[0].Property.Name;   // LastName
+queryOptions.OrderBy.Properties[0].RawValue;        // "LastName desc"
 
-    queryOptions.OrderBy.Properties[1].Direction;       // OrderByDirection.Ascending (ascending by default if not specified)
-    queryOptions.OrderBy.Properties[1].Property.Name;   // FirstName
-    queryOptions.OrderBy.Properties[1].RawValue;        // "FirstName"
+queryOptions.OrderBy.Properties[1].Direction;       // OrderByDirection.Ascending (ascending by default if not specified)
+queryOptions.OrderBy.Properties[1].Property.Name;   // FirstName
+queryOptions.OrderBy.Properties[1].RawValue;        // "FirstName"
+```
 
 ### Raw Value
 
 Raw Value is the URL decoded original value from the query string.
 
-    queryOptions.OrderBy.RawValue;                      // "$orderby=LastName desc,FirstName"
+```csharp
+queryOptions.OrderBy.RawValue;                      // "$orderby=LastName desc,FirstName"
+```
 
 ## Query Binders
 

@@ -126,6 +126,4 @@ Raw Value is the URL decoded original value from the query string.
 queryOptions.OrderBy.RawValue;                      // "$orderby=LastName desc,FirstName"
 ```
 
-## Query Binders
-
-The library contains 3 base classes to help with parsing OData Queries. Although you do not have to use them, they are intended to make it easier to implement parsing logic. The classes are in the namespace `Net.Http.WebApi.OData.Query.Binders`.
+Next: [Parsing Query Options - Query Binders](https://github.com/TrevorPilley/Net.Http.WebApi.OData/wiki/Parsing-Query-Options---Query-Binders)

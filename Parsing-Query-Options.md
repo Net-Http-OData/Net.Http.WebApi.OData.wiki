@@ -16,7 +16,7 @@ The `ODataQueryOptions.Select` property represents the `$select` query option an
 
 ### Properties
 
-Properties contains the property references (expressed as `EdmProperty` objects) used in the Customer entity set.
+Properties contains the property references (expressed as [`EdmProperty`](https://github.com/TrevorPilley/Net.Http.WebApi.OData/wiki/Entity-Data-Model#edmproperty) objects) used in the Customer entity set.
 
 ```csharp
 queryOptions.Select.Properties.Count;               // 3 properties specified
@@ -83,7 +83,7 @@ constantNode.Value;                                 // new DateTime(1990, 01, 01
 
 #### Property Access Node
 
-A property access node references the property references (expressed as an `EdmProperty` object) used in the Customer entity set.
+A property access node references the property references (expressed as an [`EdmProperty`](https://github.com/TrevorPilley/Net.Http.WebApi.OData/wiki/Entity-Data-Model#edmproperty) object) used in the Customer entity set.
 
 ```csharp
 propertyAccessNode.Property.Name;                   // "DateOfBirth"
@@ -103,7 +103,7 @@ The `ODataQueryOptions.OrderBy` property represents the `$orderby` query option 
 
 ### Properties
 
-Properties contains the `EdmProperty` property references used in the Customer entity set contained within `OrderByProperty` objects.
+Properties contains the [`EdmProperty`](https://github.com/TrevorPilley/Net.Http.WebApi.OData/wiki/Entity-Data-Model#edmproperty) property references used in the Customer entity set contained within `OrderByProperty` objects.
 
 ```csharp
 queryOptions.OrderBy.Properties.Count;              // 2 properties specified

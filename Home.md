@@ -20,8 +20,8 @@ public static class WebApiConfig
 
         // Build the OData Entity Data Model
         var entityDataModelBuilder = new EntityDataModelBuilder();
-        entityDataModelBuilder.RegisterEntitySet<Category>("Categories");
-        entityDataModelBuilder.RegisterEntitySet<Product>("Products");
+        entityDataModelBuilder.RegisterEntitySet<Category>("Categories", x => x.Name);
+        entityDataModelBuilder.RegisterEntitySet<Product>("Products", x => x.Name);
         entityDataModelBuilder.BuildModel();
     }
 }

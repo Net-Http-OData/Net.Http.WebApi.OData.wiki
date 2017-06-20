@@ -43,9 +43,7 @@ public class FilterBinder : AbstractFilterBinder
     }
 
     protected override void Bind(PropertyAccessNode propertyAccessNode)
-    {
-        this.stringBuilder.AppendLine(propertyAccessNode.Property.Name);
-    }
+        => this.stringBuilder.AppendLine(propertyAccessNode.Property.Name);
 
     protected override void Bind(UnaryOperatorNode unaryOperatorNode)
     {
@@ -68,9 +66,7 @@ public class OrderByBinder : AbstractOrderByBinder
     public OrderByBinder(StringBuilder stringBuilder) { this.stringBuilder = stringBuilder; }
 
     protected override void Bind(OrderByProperty orderByProperty)
-    {
-        this.stringBuilder.AppendLine($"{orderByProperty.Property.Name} {orderByProperty.Direction}");
-    }
+        => this.stringBuilder.AppendLine($"{orderByProperty.Property.Name} {orderByProperty.Direction}");
 }
 ```
 
@@ -86,9 +82,7 @@ public class SelectExpandBinder : AbstractSelectExpandBinder
     public SelectExpandBinder(StringBuilder stringBuilder) { this.stringBuilder = stringBuilder; }
 
     protected override void Bind(EdmProperty edmProperty)
-    {
-        this.stringBuilder.AppendLine(edmProperty.Name);
-    }
+        => this.stringBuilder.AppendLine(edmProperty.Name);
 }
 ```
 

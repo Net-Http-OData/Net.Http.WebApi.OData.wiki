@@ -6,7 +6,7 @@ Welcome to the Net.Http.WebApi.OData wiki!
 
 To use it in your own Web API, firstly install the nuget package:
 
-> Install-Package Net.Http.WebApi.OData
+> PM> Install-Package Net.Http.WebApi.OData
 
 ### Configuration
 

@@ -10,7 +10,7 @@ public IEnumerable<MyClass> Get(ODataQueryOptions queryOptions)
         AllowedLogicalOperators = AllowedLogicalOperators.All,
         AllowedQueryOptions = AllowedQueryOptions.Filter
             | AllowedQueryOptions.Format
-            | AllowedQueryOptions.Count // InlineCount in OData 3.0
+            | AllowedQueryOptions.Count
             | AllowedQueryOptions.OrderBy
             | AllowedQueryOptions.Select
             | AllowedQueryOptions.Skip

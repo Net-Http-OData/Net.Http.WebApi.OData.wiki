@@ -1,7 +1,7 @@
 Consider the following OData query:
 
 ```
-http://localhost/api/Customers?$select=FirstName,LastName,DateOfBirth&$filter=DateOfBirth gt 1990-01-01&$orderby=LastName desc,FirstName
+http://localhost/odata/Customers?$select=FirstName,LastName,DateOfBirth&$filter=DateOfBirth gt 1990-01-01&$orderby=LastName desc,FirstName
 ```
 
 In this instance, 3 OData Query Options are specified:

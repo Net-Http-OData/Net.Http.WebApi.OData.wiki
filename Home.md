@@ -1,5 +1,3 @@
-Welcome to the Net.Http.WebApi.OData wiki!
-
 [![NuGet version](https://badge.fury.io/nu/Net.Http.WebApi.OData.svg)](http://badge.fury.io/nu/Net.Http.WebApi.OData)
 
 **Net.Http.WebApi.OData** is a C# library which parses an OData query uri into an object model which can be used to query custom data sources which are not `IQueryable`.

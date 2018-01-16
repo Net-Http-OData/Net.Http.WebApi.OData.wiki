@@ -137,19 +137,19 @@ Operator|Net.Http.WebApi.OData 4.x
 
 URI Path|Net.Http.WebApi.OData 4.x
 --- | ---
-`/Products(1)` | not implemented (yet)
+`/Products(1)` | not implemented
 
 ## Single Property
 
 URI Path|Net.Http.WebApi.OData 4.x
 --- | ---
-`/Products(1)/Name` | not implemented (yet)
+`/Products(1)/Name` | not implemented
 
 ## $count (collection)
 
 URI Path|Net.Http.WebApi.OData 4.x
 --- | ---
-`/Products/$count` | not implemented (yet)
+`/Products/$count` | not implemented
 `/Products/$count gt 0` | not implemented
 
 ## $links
@@ -162,4 +162,4 @@ URI Path|Net.Http.WebApi.OData 4.x
 
 URI Path|Net.Http.WebApi.OData 4.x
 --- | ---
-`/Products(1)/Name/$value` | not implemented (yet)
+`/Products(1)/Name/$value` | not implemented

@@ -1,53 +1,138 @@
-        private static int? ParseInt(string rawValue)
+
+        internal static StringBuilder ODataContextUriBuilder(this Uri requestUri, EntitySet entitySet, SelectExpandQueryOption selectExpandQueryOption)
         {
-            if (rawValue == null)
+            var contextUriBuilder = ODataContextUriBuilder(requestUri);
+            contextUriBuilder.Append("#").Append(entitySet.Name);
+
+            if (selectExpandQueryOption?.RawValue.Equals("$select=*") == true)
+            {
+                contextUriBuilder.Append("(*)");
+            }
+            else if (selectExpandQueryOption?.Properties.Count > 0)
+            {
+                contextUriBuilder.AppendFormat("({0})", string.Join(",", selectExpandQueryOption.Properties));
+            }
+
+            return contextUriBuilder;
+        }
+
+=========
+
+
+        /// <summary>
+        /// Resolves the @odata.context URI for the specified request and Entity Set and select query option.
+        /// </summary>
+        /// <param name="request">The HTTP request message which led to this OData request.</param>
+        /// <param name="entitySet">The EntitySet used in the request.</param>
+        /// <param name="selectExpandQueryOption">The select query option.</param>
+        /// <returns>A <see cref="Uri"/> containing the @odata.context URI, or null if the metadata for the request is none.</returns>
+        public static Uri ResolveODataContextUri(this HttpRequestMessage request, EntitySet entitySet, SelectExpandQueryOption selectExpandQueryOption)
+        {
+            var requestOptions = request.ReadODataRequestOptions();
+
+            if (requestOptions.MetadataLevel == ODataMetadataLevel.None)
             {
                 return null;
             }
 
-            var equals = rawValue.IndexOf('=') + 1;
-            var queryOption = rawValue.Substring(0, equals - 1);
-            var value = rawValue.Substring(equals, rawValue.Length - equals);
-
-            int integer;
-
-            if (int.TryParse(value, out integer))
-            {
-                return integer;
-            }
-
-            throw new ODataException(HttpStatusCode.BadRequest, $"The value for OData query '{queryOption}' must be a non-negative numeric value.");
+            return new Uri(request.RequestUri.ODataContextUriBuilder(entitySet, selectExpandQueryOption).ToString());
         }
 
-========================
+====
 
 
         [Fact]
-        public void SkipThrowsODataExceptionForNonNumeric()
+        public void ResolveODataContextUri_WithEntitySetAndSelectExpandQueryOptionAll_ReturnsNull_IfMetadataIsNone()
         {
             TestHelper.EnsureEDM();
 
-            var option = new ODataQueryOptions(
-                new HttpRequestMessage(HttpMethod.Get, "http://services.odata.org/OData/Customers?$skip=A"),
-                EntityDataModel.Current.EntitySets["Customers"]);
+            var httpRequestMessage = new HttpRequestMessage(
+                HttpMethod.Get,
+                new Uri("http://services.odata.org/OData/Products/"));
+            httpRequestMessage.Headers.Add("Accept", "application/json;odata.metadata=none");
+            var entitySet = EntityDataModel.Current.EntitySets["Products"];
 
-            var exception = Assert.Throws<ODataException>(() => option.Skip);
+            var contextUri = httpRequestMessage.ResolveODataContextUri(entitySet, new SelectExpandQueryOption("$select=*", entitySet.EdmType));
 
-            Assert.Equal(HttpStatusCode.BadRequest, exception.StatusCode);
-            Assert.Equal("The value for OData query '$skip' must be a non-negative numeric value.", exception.Message);
+            Assert.Null(contextUri);
         }
 
         [Fact]
-        public void TopThrowsODataExceptionForNonNumeric()
+        public void ResolveODataContextUri_WithEntitySetAndSelectExpandQueryOptionAll_ReturnsUri_IfMetadataIsFull()
         {
             TestHelper.EnsureEDM();
 
-            var option = new ODataQueryOptions(
-                new HttpRequestMessage(HttpMethod.Get, "http://services.odata.org/OData/Customers?$top=A"),
-                EntityDataModel.Current.EntitySets["Customers"]);
+            var httpRequestMessage = new HttpRequestMessage(
+                HttpMethod.Get,
+                new Uri("http://services.odata.org/OData/Products/"));
+            httpRequestMessage.Headers.Add("Accept", "application/json;odata.metadata=full");
+            var entitySet = EntityDataModel.Current.EntitySets["Products"];
 
-            var exception = Assert.Throws<ODataException>(() => option.Top);
+            var contextUri = httpRequestMessage.ResolveODataContextUri(entitySet, new SelectExpandQueryOption("$select=*", entitySet.EdmType));
 
-            Assert.Equal(HttpStatusCode.BadRequest, exception.StatusCode);
-            Assert.Equal("The value for OData query '$top' must be a non-negative numeric value.", exception.Message);
+            Assert.Equal("http://services.odata.org/OData/$metadata#Products(*)", contextUri.ToString());
+        }
+
+        [Fact]
+        public void ResolveODataContextUri_WithEntitySetAndSelectExpandQueryOptionAll_ReturnsUri_IfMetadataIsMinimal()
+        {
+            TestHelper.EnsureEDM();
+
+            var httpRequestMessage = new HttpRequestMessage(
+                HttpMethod.Get,
+                new Uri("http://services.odata.org/OData/Products/"));
+            httpRequestMessage.Headers.Add("Accept", "application/json;odata.metadata=minimal");
+            var entitySet = EntityDataModel.Current.EntitySets["Products"];
+
+            var contextUri = httpRequestMessage.ResolveODataContextUri(entitySet, new SelectExpandQueryOption("$select=*", entitySet.EdmType));
+
+            Assert.Equal("http://services.odata.org/OData/$metadata#Products(*)", contextUri.ToString());
+        }
+
+        [Fact]
+        public void ResolveODataContextUri_WithEntitySetAndSelectExpandQueryOptionProperties_ReturnsNull_IfMetadataIsNone()
+        {
+            TestHelper.EnsureEDM();
+
+            var httpRequestMessage = new HttpRequestMessage(
+                HttpMethod.Get,
+                new Uri("http://services.odata.org/OData/Products/"));
+            httpRequestMessage.Headers.Add("Accept", "application/json;odata.metadata=none");
+            var entitySet = EntityDataModel.Current.EntitySets["Products"];
+
+            var contextUri = httpRequestMessage.ResolveODataContextUri(entitySet, new SelectExpandQueryOption("$select=Name,Price", entitySet.EdmType));
+
+            Assert.Null(contextUri);
+        }
+
+        [Fact]
+        public void ResolveODataContextUri_WithEntitySetAndSelectExpandQueryOptionProperties_ReturnsUri_IfMetadataIsFull()
+        {
+            TestHelper.EnsureEDM();
+
+            var httpRequestMessage = new HttpRequestMessage(
+                HttpMethod.Get,
+                new Uri("http://services.odata.org/OData/Products/"));
+            httpRequestMessage.Headers.Add("Accept", "application/json;odata.metadata=full");
+            var entitySet = EntityDataModel.Current.EntitySets["Products"];
+
+            var contextUri = httpRequestMessage.ResolveODataContextUri(entitySet, new SelectExpandQueryOption("$select=Name,Price", entitySet.EdmType));
+
+            Assert.Equal("http://services.odata.org/OData/$metadata#Products(Name,Price)", contextUri.ToString());
+        }
+
+        [Fact]
+        public void ResolveODataContextUri_WithEntitySetAndSelectExpandQueryOptionProperties_ReturnsUri_IfMetadataIsMinimal()
+        {
+            TestHelper.EnsureEDM();
+
+            var httpRequestMessage = new HttpRequestMessage(
+                HttpMethod.Get,
+                new Uri("http://services.odata.org/OData/Products/"));
+            httpRequestMessage.Headers.Add("Accept", "application/json;odata.metadata=minimal");
+            var entitySet = EntityDataModel.Current.EntitySets["Products"];
+
+            var contextUri = httpRequestMessage.ResolveODataContextUri(entitySet, new SelectExpandQueryOption("$select=Name,Price", entitySet.EdmType));
+
+            Assert.Equal("http://services.odata.org/OData/$metadata#Products(Name,Price)", contextUri.ToString());
         }

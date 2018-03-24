@@ -1,0 +1,1 @@
+The library will return the metadata document which is built from the data in the Entity Data Model if a GET request is issued to the metadata URI at the service root (e.g. `http://myservice/odata/$metadata`).

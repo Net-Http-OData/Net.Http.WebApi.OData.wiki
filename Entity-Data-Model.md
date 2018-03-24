@@ -38,9 +38,21 @@ The full name of the type in the Entity Data Model.
 
 The name of the type in the Entity Data Model.
 
+## EdmCollectionType
+
+Extends `EdmType` to represent a collection type in the Entity Data Model.
+
+### ContainedType
+
+The `EdmType` type contained in the collection.
+
 ## EdmComplexType
 
 Extends `EdmType` to represent a complex type in the Entity Data Model.
+
+### BaseType
+
+The `EdmType` from which the current `EdmComplexType` directly inherits.
 
 ### Properties
 

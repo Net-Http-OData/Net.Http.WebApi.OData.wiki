@@ -14,6 +14,14 @@ The static `EntityDataModel.Current` property provides access to the model which
 
 The dictionary of types represented in the API, the key is the name of the entity set and the value is the `EdmComplexType`.
 
+### FilterFunctions
+
+The filter functions provided by the service (used by the [Metadata Document](https://github.com/TrevorPilley/Net.Http.WebApi.OData/wiki/Metadata-Document))
+
+### SupportedFormats
+
+The formats supported by the service (used by the [Metadata Document](https://github.com/TrevorPilley/Net.Http.WebApi.OData/wiki/Metadata-Document))
+
 ## EdmType
 
 Represents a type in the Entity Data Model.
@@ -21,6 +29,10 @@ Represents a type in the Entity Data Model.
 ### ClrType
 
 The CLR type represented by the EdmType.
+
+### FullName
+
+The full name of the type in the Entity Data Model.
 
 ### Name
 

@@ -9,13 +9,17 @@ public class FilterBinder : AbstractFilterBinder
 {
     private StringBuilder stringBuilder;
 
-    public FilterBinder(StringBuilder stringBuilder) { this.stringBuilder = stringBuilder; }
+    public FilterBinder(StringBuilder stringBuilder)
+    {
+        this.stringBuilder = stringBuilder;
+        this.stringBuilder.AppendLine("FILTER");
+    }
 
     protected override void Bind(BinaryOperatorNode binaryOperatorNode)
     {
         base.Bind(binaryOperatorNode.Left);
 
-        this.stringBuilder.AppendLine(binaryOperatorNode.OperatorKind);
+        this.stringBuilder.AppendLine(binaryOperatorNode.OperatorKind.ToString());
 
         base.Bind(binaryOperatorNode.Right);
     }
@@ -28,7 +32,7 @@ public class FilterBinder : AbstractFilterBinder
         }
         else
         {
-            this.stringBuilder.AppendLine(constantNode.Value);
+            this.stringBuilder.AppendLine(constantNode.Value.ToString());
         }
     }
 
@@ -47,7 +51,7 @@ public class FilterBinder : AbstractFilterBinder
 
     protected override void Bind(UnaryOperatorNode unaryOperatorNode)
     {
-        this.stringBuilder.AppendLine(unaryOperatorNode.OperatorKind);
+        this.stringBuilder.AppendLine(unaryOperatorNode.OperatorKind.ToString());
 
         base.Bind(unaryOperatorNode.Operand);
     }
@@ -63,7 +67,11 @@ public class OrderByBinder : AbstractOrderByBinder
 {
     private StringBuilder stringBuilder;
 
-    public OrderByBinder(StringBuilder stringBuilder) { this.stringBuilder = stringBuilder; }
+    public OrderByBinder(StringBuilder stringBuilder)
+    {
+        this.stringBuilder = stringBuilder;
+        this.stringBuilder.AppendLine("ORDER BY");
+    }
 
     protected override void Bind(OrderByProperty orderByProperty)
         => this.stringBuilder.AppendLine($"{orderByProperty.Property.Name} {orderByProperty.Direction}");
@@ -79,7 +87,11 @@ public class SelectExpandBinder : AbstractSelectExpandBinder
 {
     private StringBuilder stringBuilder;
 
-    public SelectExpandBinder(StringBuilder stringBuilder) { this.stringBuilder = stringBuilder; }
+    public SelectExpandBinder(StringBuilder stringBuilder)
+    {
+        this.stringBuilder = stringBuilder;
+        this.stringBuilder.AppendLine("SELECT");
+    }
 
     protected override void Bind(EdmProperty edmProperty)
         => this.stringBuilder.AppendLine(edmProperty.Name);
@@ -90,7 +102,7 @@ public class SelectExpandBinder : AbstractSelectExpandBinder
 ```csharp
 var stringBuilder = new StringBuilder();
 
-var selectExpandBinder new SelectExpandBinder(stringBuilder);
+var selectExpandBinder = new SelectExpandBinder(stringBuilder);
 selectExpandBinder.Bind(queryOptions.Select);
 selectExpandBinder.Bind(queryOptions.Expand);
 

@@ -12,7 +12,6 @@ public class FilterBinder : AbstractFilterBinder
     public FilterBinder(StringBuilder stringBuilder)
     {
         this.stringBuilder = stringBuilder;
-        this.stringBuilder.AppendLine("FILTER");
     }
 
     protected override void Bind(BinaryOperatorNode binaryOperatorNode)
@@ -70,7 +69,6 @@ public class OrderByBinder : AbstractOrderByBinder
     public OrderByBinder(StringBuilder stringBuilder)
     {
         this.stringBuilder = stringBuilder;
-        this.stringBuilder.AppendLine("ORDER BY");
     }
 
     protected override void Bind(OrderByProperty orderByProperty)
@@ -90,7 +88,6 @@ public class SelectExpandBinder : AbstractSelectExpandBinder
     public SelectExpandBinder(StringBuilder stringBuilder)
     {
         this.stringBuilder = stringBuilder;
-        this.stringBuilder.AppendLine("SELECT");
     }
 
     protected override void Bind(EdmProperty edmProperty)

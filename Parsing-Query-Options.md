@@ -126,4 +126,4 @@ Raw Value is the URL decoded original value from the query string.
 queryOptions.OrderBy.RawValue;                      // "$orderby=LastName desc,FirstName"
 ```
 
-Next: [Parsing Query Options - Query Binders](https://github.com/TrevorPilley/Net.Http.WebApi.OData/wiki/Parsing-Query-Options---Query-Binders)
+Next: [Parsing Query Options using Query Binders]https://github.com/Net-Http-OData/Net.Http.WebApi.OData/wiki/Parsing-Query-Options-using-Query-Binders)

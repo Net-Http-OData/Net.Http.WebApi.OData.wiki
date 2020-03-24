@@ -56,4 +56,4 @@ public class MyController : ODataController
 
 The `ODataQueryOptions` class contains properties which can be interrogated to understand the specified query.
 
-Next: [Validating OData Query Options](https://github.com/TrevorPilley/Net.Http.WebApi.OData/wiki/Validating-OData-Query-Options)
+See [Parsing Query Options](https://github.com/Net-Http-OData/Net.Http.OData/wiki/Parsing-Query-Options) in the `Net.Http.OData` wiki.
